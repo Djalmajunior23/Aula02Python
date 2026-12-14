@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Python para Cibersegurança</title>
+<meta name="description" content="Introdução ao Python para cibersegurança: 20 slides e laboratório interativo com quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6fb;--card:#fff;--tx:#14202e;--mu:#5b6b7d;--ac:#0a7d5a;--ac2:#2457c5;--code:#0f1b2a;--cd:#c8f7e0;--bd:#d6dde8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b121b;--card:#142130;--tx:#e6edf5;--mu:#93a4b8;--ac:#3ddc97;--ac2:#7aa7ff;--code:#070d14;--cd:#9bf0c6;--bd:#243448}}
+:root[data-theme="dark"]{--bg:#0b121b;--card:#142130;--tx:#e6edf5;--mu:#93a4b8;--ac:#3ddc97;--ac2:#7aa7ff;--code:#070d14;--cd:#9bf0c6;--bd:#243448}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:11;flex-wrap:wrap}
+h1{font-size:16px;margin:0}nav{display:flex;gap:6px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:7px 13px}
+button.on,button.pri{background:var(--ac);color:#04140d;border-color:var(--ac);font-weight:600}
+main{max-width:920px;margin:0 auto;padding:14px}
+.slide{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;min-height:400px;display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center}
+.slide h2{margin:0 0 10px;font-size:26px;color:var(--ac2)}.slide ul{padding-left:20px;margin:0}.slide li{margin:6px 0}
+.ill{font-size:88px;text-align:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.ill small{display:block;font-size:12px;color:var(--mu);margin-top:6px}
+pre{background:var(--code);color:var(--cd);padding:12px;border-radius:10px;overflow-x:auto;font:13.5px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 0;white-space:pre}
+.bar{height:6px;background:var(--bd);border-radius:6px;margin:12px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:6px;transition:width .2s}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:8px}.mu{color:var(--mu);font-size:14px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+.box h3{margin:0 0 8px;color:var(--ac2)}select{font:inherit;padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);max-width:100%}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.ok{border-color:var(--ac);background:rgba(61,220,151,.18)}.opt.no{border-color:#e5484d;background:rgba(229,72,77,.15)}
+.hide{display:none}
+@media(max-width:640px){.slide{grid-template-columns:1fr}.ill{order:-1;font-size:64px}.slide h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header><h1>🐍 Python para Cibersegurança</h1><nav><button id="t1" class="on">Slides</button><button id="t2">Laboratório</button></nav></header>
+<main>
+<section id="v1">
+<div id="sl" class="slide"></div>
+<div class="bar"><i id="pg"></i></div>
+<div class="ctl"><button id="pv">← Anterior</button><span class="mu" id="ct"></span><button id="nx" class="pri">Próximo →</button></div>
+</section>
+<section id="v2" class="hide">
+<div class="box"><h3>1. Executar exemplos</h3>
+<p class="mu">Escolha um script, leia o código e veja a saída que o Python produziria. As saídas são simuladas e não acessam nenhuma rede.</p>
+<select id="ex"></select> <button class="pri" id="run">▶ Executar</button>
+<pre id="cd2"></pre><pre id="out" style="color:#ffd479">(clique em Executar)</pre></div>
+<div class="box"><h3>2. Quiz de fixação</h3><div id="qz"></div></div>
+</section>
+</main>
+<script>
+var S=[
+{t:"Python para Cibersegurança",i:"🐍",b:["Introdução à linguagem Python","Curso de Formação Profissional","Cibersegurança e Desenvolvimento de Sistemas"],n:"Comece"},
+{t:"Objetivos da aula",i:"🎯",b:["Entender o que é Python e de onde veio","Ver por que ela é tão usada em segurança","Escrever os primeiros scripts","Conhecer exemplos reais: hash, portas e logs","Praticar com o laboratório interativo"],n:"Meta"},
+{t:"O que é Python?",i:"📘",b:["Linguagem de programação de alto nível, interpretada e de código aberto","Criada por Guido van Rossum, lançada em 1991","Sintaxe limpa, próxima do inglês","Multiplataforma: Linux, Windows e macOS"],n:"Simples"},
+{t:"Por que Python em segurança?",i:"🛡️",b:["Fácil de aprender e rápida para prototipar","Milhares de bibliotecas prontas","Automatiza tarefas repetitivas","Ferramentas famosas são escritas ou estendidas em Python"],n:"Produtiva"},
+{t:"Onde ela aparece na prática",i:"🔎",b:["SOC: análise de logs e alertas","Pentest: scanners e automação de testes","Forense: leitura de arquivos e artefatos","Threat Intel: coleta de dados e APIs","DevSecOps: scripts de verificação"],n:"Áreas"},
+{t:"Instalação e ambiente",i:"🧰",b:["Verifique a versão instalada","Use ambiente virtual (venv) para isolar projetos","Escolha uma IDE: VS Code ou PyCharm"],c:"python3 --version\npython3 -m venv .venv\nsource .venv/bin/activate   # Linux/macOS\n.venv\\Scripts\\activate      # Windows",n:"Setup"},
+{t:"Primeiro programa",i:"👋",b:["print() exibe texto na tela","Comentários começam com #","Python usa indentação para blocos"],c:"# meu primeiro script\nprint(\"Olá, analista de segurança!\")",n:"print"},
+{t:"Variáveis e tipos",i:"📦",b:["Variável guarda um valor com um nome","Tipos básicos: str, int, float, bool","type() mostra o tipo do valor"],c:"alvo = \"192.168.0.10\"\nporta = 22\naberta = True\nprint(type(porta))   # <class 'int'>",n:"Dados"},
+{t:"Entrada e saída",i:"⌨️",b:["input() lê o que o usuário digita (sempre texto)","Converta com int() ou float() quando precisar","f-strings montam mensagens com variáveis"],c:"usuario = input(\"Usuário: \")\ntentativas = int(input(\"Tentativas: \"))\nprint(f\"{usuario} errou {tentativas} vezes\")",n:"I/O"},
+{t:"Decisões com if",i:"🔀",b:["if, elif e else escolhem o caminho","Operadores: ==, !=, >, <, and, or, not","Muito usado em regras de alerta"],c:"falhas = 7\nif falhas >= 5:\n    print(\"ALERTA: possível força bruta\")\nelse:\n    print(\"Normal\")",n:"Lógica"},
+{t:"Laços de repetição",i:"🔁",b:["for percorre uma sequência","while repete enquanto a condição for verdadeira","range() gera números em sequência"],c:"for porta in range(20, 25):\n    print(\"Testando porta\", porta)",n:"Loop"},
+{t:"Listas e dicionários",i:"🗂️",b:["Lista: coleção ordenada e alterável","Dicionário: pares chave e valor","Ótimos para IPs, usuários e contadores"],c:"ips = [\"10.0.0.5\", \"10.0.0.9\"]\nhost = {\"ip\": \"10.0.0.5\", \"so\": \"Linux\"}\nprint(host[\"so\"])",n:"Coleções"},
+{t:"Funções",i:"⚙️",b:["def cria um bloco reutilizável","Recebe parâmetros e devolve com return","Evita repetir código e facilita testes"],c:"def senha_forte(s):\n    return len(s) >= 12\n\nprint(senha_forte(\"abc123\"))  # False",n:"Reuso"},
+{t:"Trabalhando com arquivos",i:"📄",b:["open() com with fecha o arquivo sozinho","Leia linha a linha: ideal para logs grandes","Modos: r (ler), w (escrever), a (acrescentar)"],c:"with open(\"auth.log\") as f:\n    for linha in f:\n        if \"Failed\" in linha:\n            print(linha.strip())",n:"Logs"},
+{t:"Módulos e bibliotecas",i:"🧩",b:["import traz funcionalidades prontas","Biblioteca padrão: socket, hashlib, os, re","Instaladas com pip: requests, scapy, paramiko","Instale só pacotes de fontes confiáveis"],c:"import hashlib\nimport socket",n:"Import"},
+{t:"Exemplo 1: hash de arquivo",i:"🔐",b:["Hash é a impressão digital de um dado","Se o arquivo mudar, o hash muda","Usado para verificar integridade e malware"],c:"import hashlib\n\ndados = b\"relatorio\"\nprint(hashlib.sha256(dados).hexdigest())",n:"Integridade"},
+{t:"Exemplo 2: verificar porta",i:"📡",b:["socket tenta conectar em host e porta","Só teste sistemas seus ou autorizados","Base de um scanner de portas simples"],c:"import socket\ns = socket.socket()\ns.settimeout(1)\nr = s.connect_ex((\"127.0.0.1\", 22))\nprint(\"aberta\" if r == 0 else \"fechada\")\ns.close()",n:"Autorizado"},
+{t:"Exemplo 3: contar falhas de login",i:"📊",b:["Dicionário conta quantas falhas cada IP teve","Passou do limite? Gera alerta","Mini detector de força bruta"],c:"falhas = {}\nfor ip in [\"1.1.1.1\",\"2.2.2.2\",\"1.1.1.1\",\"1.1.1.1\"]:\n    falhas[ip] = falhas.get(ip, 0) + 1\nfor ip, n in falhas.items():\n    if n >= 3: print(\"ALERTA\", ip, n)",n:"Detecção"},
+{t:"Boas práticas e ética",i:"⚖️",b:["Teste apenas com autorização por escrito","Nunca deixe senhas e chaves no código","Use venv e versione com Git","Valide entradas e trate erros com try/except","Documente: o seu eu do futuro agradece"],n:"Ética"},
+{t:"Resumo e próximos passos",i:"🚀",b:["Python é simples, poderosa e muito usada em segurança","Vimos sintaxe, estruturas e 3 exemplos reais","Próximo: expressões regulares, requests e scapy","Agora vá ao Laboratório e pratique!"],n:"Pratique"}
+];
+var X=[
+{n:"Olá, analista",c:"print(\"Olá, analista de segurança!\")",o:"Olá, analista de segurança!"},
+{n:"Hash SHA-256",c:"import hashlib\nprint(hashlib.sha256(b\"relatorio\").hexdigest())",o:"(uma sequência fixa de 64 caracteres hexadecimais; mude 1 letra e tudo muda)"},
+{n:"Verificar porta local",c:"import socket\ns = socket.socket(); s.settimeout(1)\nr = s.connect_ex((\"127.0.0.1\", 22))\nprint(\"aberta\" if r == 0 else \"fechada\")",o:"fechada\n(depende do seu computador: 22 só abre se houver servidor SSH)"},
+{n:"Detector de força bruta",c:"falhas = {}\nfor ip in [\"1.1.1.1\",\"2.2.2.2\",\"1.1.1.1\",\"1.1.1.1\"]:\n    falhas[ip] = falhas.get(ip, 0) + 1\nfor ip, n in falhas.items():\n    if n >= 3: print(\"ALERTA\", ip, n)",o:"ALERTA 1.1.1.1 3"},
+{n:"Senha forte?",c:"def senha_forte(s):\n    return len(s) >= 12\nprint(senha_forte(\"abc123\"))\nprint(senha_forte(\"Cav@lo-Azul-2026\"))",o:"False\nTrue"}
+];
+var Q=[
+{q:"Quem criou a linguagem Python?",o:["Guido van Rossum","Linus Torvalds","Dennis Ritchie"],a:0},
+{q:"Qual função exibe texto na tela?",o:["show()","print()","echo()"],a:1},
+{q:"Qual estrutura guarda pares chave e valor?",o:["Lista","Tupla","Dicionário"],a:2},
+{q:"Para que serve um hash de arquivo?",o:["Verificar integridade","Compactar o arquivo","Apagar vírus"],a:0},
+{q:"Antes de testar portas de um sistema, você deve:",o:["Testar sem avisar","Ter autorização","Usar a rede da escola"],a:1}
+];
+var p=0,$=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function show(){var s=S[p];$("sl").innerHTML="<div><h2>"+s.t+"</h2><ul>"+s.b.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"+(s.c?"<pre>"+esc(s.c)+"</pre>":"")+"</div><div class='ill'>"+s.i+"<small>"+s.n+"</small></div>";
+$("pg").style.width=((p+1)/S.length*100)+"%";$("ct").textContent="Slide "+(p+1)+" de "+S.length;$("pv").disabled=p==0;$("nx").disabled=p==S.length-1;
+try{location.hash="s"+(p+1)}catch(e){}}
+$("pv").onclick=function(){if(p>0){p--;show()}};$("nx").onclick=function(){if(p<S.length-1){p++;show()}};
+document.onkeydown=function(e){if(e.key=="ArrowRight")$("nx").click();if(e.key=="ArrowLeft")$("pv").click()};
+function tab(n){$("v1").className=n==1?"":"hide";$("v2").className=n==2?"":"hide";$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":""}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+X.forEach(function(e,i){var o=document.createElement("option");o.value=i;o.textContent=e.n;$("ex").appendChild(o)});
+function ex(){$("cd2").textContent=X[$("ex").value].c;$("out").textContent="(clique em Executar)"}
+$("ex").onchange=ex;$("run").onclick=function(){$("out").textContent=X[$("ex").value].o};ex();
+var sc=0,done=0;
+function quiz(){var h="";Q.forEach(function(q,i){h+="<p><b>"+(i+1)+". "+q.q+"</b></p>";q.o.forEach(function(o,j){h+="<button class='opt' data-i='"+i+"' data-j='"+j+"'>"+o+"</button>"})});h+="<p id='sc' class='mu'>Responda as 5 perguntas.</p>";$("qz").innerHTML=h;
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){var i=+b.dataset.i,j=+b.dataset.j;if(b.parentNode.dataset["d"+i])return;b.parentNode.dataset["d"+i]=1;var ok=Q[i].a==j;b.className="opt "+(ok?"ok":"no");if(ok)sc++;done++;$("sc").textContent=done<Q.length?"Respondidas: "+done+" de "+Q.length:"Resultado: "+sc+" de "+Q.length+(sc==Q.length?" 🏆 Excelente!":" — revise os slides e tente de novo.")}})}
+quiz();
+var m=/s(\d+)/.exec(location.hash||"");if(m){p=Math.min(S.length,Math.max(1,+m[1]))-1}
+show();
+</script>
+</body>
+</html>
